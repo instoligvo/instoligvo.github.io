@@ -1,6 +1,6 @@
 """Prepare files for publishing.
 
-  python3 tools/clean_assets.py photo IN.jpg images/photo.jpg   # square 480 px JPEG, no EXIF
+  python3 tools/clean_assets.py photo IN.jpg images/photo.jpg   # 480x600 portrait JPEG, no EXIF
   python3 tools/clean_assets.py pdf   IN.pdf papers/NAME.pdf    # strip document metadata
 """
 import os
@@ -9,13 +9,13 @@ import sys
 import pikepdf
 from PIL import Image, ImageOps
 
-SIZE = 480
+SIZE = (480, 600)  # 4:5 portrait
 
 
 def photo(src: str, dst: str) -> None:
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")  # apply rotation, then drop EXIF
-    im = ImageOps.fit(im, (SIZE, SIZE), Image.LANCZOS, centering=(0.5, 0.4))
+    im = ImageOps.fit(im, SIZE, Image.LANCZOS, centering=(0.5, 0.3))
     im.save(dst, "JPEG", quality=82, optimize=True, progressive=True)
 
 

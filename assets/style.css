@@ -70,16 +70,13 @@ body {
 }
 .photo {
   flex: none;
-  width: 9rem;
-  height: 9rem;
-  border-radius: 50%;
+  display: block;
+  width: 10.5rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  border-radius: 6px;
   background: var(--tint);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
-  font-size: 2.25rem;
-  letter-spacing: 0.04em;
 }
 h1 {
   margin: 0;
@@ -212,7 +209,7 @@ footer {
     gap: 1.25rem;
     padding-block: 2.5rem 2rem;
   }
-  .photo { width: 6.5rem; height: 6.5rem; font-size: 1.6rem; }
+  .photo { width: 8.5rem; }
   .entry, .compact li { grid-template-columns: minmax(0, 1fr); }
   .entry > *, .entry-head > *,
   .entry .when, .entry .tag,
