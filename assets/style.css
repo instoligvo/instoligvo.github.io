@@ -228,3 +228,16 @@ footer {
   a { color: inherit; }
   .hero { padding-block: 0 1rem; }
 }
+
+/* Hermann–Mauguin symbols: overbar for rotoinversion axes */
+.spacegroup { white-space: nowrap; font-variant-numeric: lining-nums; }
+.bar { position: relative; }
+.bar::before {
+  content: "";
+  position: absolute;
+  left: 0.06em;
+  right: 0.06em;
+  top: 0.2em;
+  border-top: 1px solid currentColor;
+}
+sub, sup { line-height: 0; }
