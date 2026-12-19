@@ -241,3 +241,5 @@ footer {
   border-top: 1px solid currentColor;
 }
 sub, sup { line-height: 0; }
+
+.native-name { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.97rem; }
